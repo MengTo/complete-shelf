@@ -1,92 +1,15 @@
-# The Complete Shelf
+# Frame.01 — Complete Shelf
 
-An original, interactive Three.js library of seven clothbound hardcovers. Browse the continuous shelf, pull a volume into a responsive detail view, orbit the binding, and drag through a small set of physically curved pages.
-
-[**View the live experience**](https://mengto.github.io/complete-shelf/) · [**Read the build prompt**](PROMPT.md)
-
-![The Complete Shelf with seven clothbound volumes](assets/complete-shelf-preview.jpg)
-
-The collection is organized around seven tools for modern creative work:
-
-1. Codex
-2. Claude Code
-3. Cursor
-4. Antigravity
-5. Figma
-6. Framer
-7. Xcode
-
-## What is inside
-
-- A continuous seven-volume shelf navigated with the wheel, arrow keys, buttons, or position markers.
-- Detailed hardcover construction with separate boards, spine, hinges, endpapers, page block, headbands, bookmark, foil, and contact shadows.
-- Responsive inspection mode with orbit, pan, zoom, hover-to-crack-open, click-to-open, and drag-to-turn page interactions.
-- Book-specific color systems that recolor the scene and editorial detail layout.
-- Procedural cloth, foil, paper, page-edge, wood, roughness, normal, and shadow textures.
-- Deterministic shelf-to-detail transitions with exact endpoints so reparenting the selected volume never produces a last-frame jump.
-- A generated ambient score plus distinct cloth, wood, hinge, page-turn, and closing Foley, with persistent mute and volume controls.
-- Accessible HTML controls and status announcements layered over the WebGL scene.
-
-## How it is made
-
-The entire experience lives in [`index.html`](index.html): markup, responsive layout, shaders and materials, book geometry, interaction state, animation, embedded image atlases, and embedded audio. There is no framework, bundler, backend, analytics layer, Mint dependency, or MCP call in the browser.
-
-The render stack uses [Three.js](https://threejs.org/) with physically based materials and `OrbitControls`. Cover and wood artwork are stored as embedded WebP atlases; supporting surface detail is generated at runtime with canvas textures. Each book is assembled from reusable geometry, while the front cover and pages use hinged groups and segmented meshes for curved page-turn motion.
-
-The soundtrack and five interaction cues were generated ahead of time through [Pika API Club](https://dev.pika.art/), trimmed and normalized locally, and embedded as MP3 data URLs. The API key and generation calls never ship to the browser. Audio begins only after a user gesture, pauses while the page is hidden, caps simultaneous voices, and remembers mute and volume preferences.
-
-Interaction is managed as a small state machine:
-
-```text
-shelf -> opening detail -> closed inspection -> open book -> closing -> shelf
-```
-
-Camera, book, shelf, and view-offset transforms share deterministic eased timelines. This keeps the animation continuous when a book moves between the shelf and inspection scene graphs.
-
-## Build or remix it with an agent
-
-Start from [`PROMPT.md`](PROMPT.md), attach a visual reference if you have one, and ask your preferred coding agent to work directly in `index.html`.
-
-- [**Codex**](https://openai.com/codex/get-started/) — work in the repository, run the local site, inspect interactions, and iterate against browser proof.
-- [**Cursor**](https://www.cursor.com/) — open the folder, give Agent the prompt, and review changes in the editor.
-- [**Claude Code**](https://claude.com/product/claude-code) — run Claude in the project directory and point it at the prompt and HTML file.
-- [**Aura Build**](https://aura.build) — use the prompt and screenshots as a starting point for a visual build or remix.
-
-Whichever tool you use, the useful loop is the same: make one focused change, run the page, verify the real interaction, inspect the console, and keep only the revision that improves the experience.
+This site hosts the verified Complete Shelf source as a full-screen local document and keeps the Frame.01 mark and repository link in the host layer.
 
 ## Run locally
 
-The page uses JavaScript modules, so serve it over HTTP instead of opening it directly from disk:
+Serve the directory over HTTP, then open the local address in a modern browser. The experience loads Three.js r165 and fonts from their authored remote URLs.
 
-```bash
-python3 -m http.server 4173
-```
+## Source integrity
 
-Then visit [http://localhost:4173](http://localhost:4173).
-
-No install or build step is required. An internet connection is needed for the pinned Three.js modules and Inter font.
-
-## Project structure
+`landing-pages/complete-shelf-v2.html` is the original canonical document, retained byte-for-byte.
 
 ```text
-complete-shelf/
-├── index.html   # Complete production experience
-├── PROMPT.md    # Portable recreation and remix brief
-└── README.md    # Project overview and implementation notes
+SHA-256 606f200fed8602c243f40a11c8c364f0e625c57f80e7c97dc76419da207f198e
 ```
-
-## Design notes
-
-The visual direction studies the clarity, material craft, and book photography of contemporary editorial publishers, including [Stripe Press](https://press.stripe.com/), while using original book titles, cover artwork, textures, layouts, and interaction design. This project is independent and is not affiliated with Stripe Press or the products represented by the seven volumes.
-
-## More open source
-
-- **[Skills](https://github.com/MengTo/Skills)** — agent skills for designers and builders using Codex, Claude, Cursor and other AI coding agents. Browse them at [ui-skills.com](https://ui-skills.com).
-- **[Sketchbook](https://github.com/MengTo/sketchbook)** — a page-flipping sketchbook of Singapore in one static HTML file. [Live](https://mengto.com)
-- **[A Long-Expected Party](https://github.com/MengTo/a-long-expected-party)** — a procedural short film rendered live in the browser, with a Higgsfield-generated score and narration. [Live](https://mengto.github.io/a-long-expected-party/)
-
-## What I build
-
-- **[Aura](https://aura.build)** — an AI website builder that creates landing pages in seconds and exports to HTML and Figma.
-- **[Design+Code](https://designcode.io)** — learn to design and code React and Swift apps.
-- **[DreamCut](https://dreamcut.ai)** — an AI video editor and screen recorder.
